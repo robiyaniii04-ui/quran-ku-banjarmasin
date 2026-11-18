@@ -1,0 +1,158 @@
+export type Doa = {
+  id: string;
+  judul: string;
+  kategori: string;
+  arab: string;
+  latin: string;
+  arti: string;
+  sumber: string;
+};
+
+export const DOA_HARIAN: Doa[] = [
+  {
+    id: "sebelum-tidur",
+    judul: "Doa Sebelum Tidur",
+    kategori: "Tidur",
+    arab: "بِاسْمِكَ اللّٰهُمَّ أَحْيَا وَأَمُوْتُ",
+    latin: "Bismika Allāhumma aḥyā wa amūt.",
+    arti: "Dengan nama-Mu ya Allah, aku hidup dan aku mati.",
+    sumber: "HR. Bukhari",
+  },
+  {
+    id: "bangun-tidur",
+    judul: "Doa Bangun Tidur",
+    kategori: "Tidur",
+    arab: "اَلْحَمْدُ لِلّٰهِ الَّذِيْ أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُوْرُ",
+    latin: "Alḥamdu lillāhil-ladzī aḥyānā ba‘da mā amātanā wa ilaihin-nusyūr.",
+    arti: "Segala puji bagi Allah yang telah menghidupkan kami setelah mematikan kami, dan hanya kepada-Nya kami akan dibangkitkan.",
+    sumber: "HR. Bukhari",
+  },
+  {
+    id: "masuk-masjid",
+    judul: "Doa Masuk Masjid",
+    kategori: "Masjid & Sholat",
+    arab: "اَللّٰهُمَّ افْتَحْ لِيْ أَبْوَابَ رَحْمَتِكَ",
+    latin: "Allāhummaftaḥ lī abwāba raḥmatik.",
+    arti: "Ya Allah, bukakanlah untukku pintu-pintu rahmat-Mu.",
+    sumber: "HR. Muslim",
+  },
+  {
+    id: "keluar-masjid",
+    judul: "Doa Keluar Masjid",
+    kategori: "Masjid & Sholat",
+    arab: "اَللّٰهُمَّ إِنِّيْ أَسْأَلُكَ مِنْ فَضْلِكَ",
+    latin: "Allāhumma innī as’aluka min faḍlik.",
+    arti: "Ya Allah, sesungguhnya aku memohon karunia-Mu.",
+    sumber: "HR. Muslim",
+  },
+  {
+    id: "sesudah-sholat",
+    judul: "Doa Sesudah Sholat",
+    kategori: "Masjid & Sholat",
+    arab: "أَسْتَغْفِرُ اللّٰهَ (٣×) اَللّٰهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
+    latin: "Astaghfirullāh (3×). Allāhumma antas-salām wa minkas-salām, tabārakta yā dzal-jalāli wal-ikrām.",
+    arti: "Aku memohon ampun kepada Allah (3×). Ya Allah, Engkaulah As-Salām (Yang Maha Memberi keselamatan) dan dari-Mu segala keselamatan. Maha Berkah Engkau, wahai Pemilik keagungan dan kemuliaan.",
+    sumber: "HR. Muslim",
+  },
+  {
+    id: "sebelum-makan",
+    judul: "Doa Sebelum Makan",
+    kategori: "Makan & Minum",
+    arab: "اَللّٰهُمَّ بَارِكْ لَنَا فِيْمَا رَزَقْتَنَا وَقِنَا عَذَابَ النَّارِ",
+    latin: "Allāhumma bārik lanā fīmā razaqtanā wa qinā ‘adzāban-nār.",
+    arti: "Ya Allah, berkahilah kami pada rezeki yang Engkau berikan kepada kami, dan peliharalah kami dari siksa api neraka.",
+    sumber: "HR. Ibnu as-Sunni",
+  },
+  {
+    id: "sesudah-makan",
+    judul: "Doa Sesudah Makan",
+    kategori: "Makan & Minum",
+    arab: "اَلْحَمْدُ لِلّٰهِ الَّذِيْ أَطْعَمَنِيْ هٰذَا وَرَزَقَنِيْهِ مِنْ غَيْرِ حَوْلٍ مِنِّيْ وَلَا قُوَّةٍ",
+    latin: "Alḥamdu lillāhil-ladzī aṭ‘amanī hādzā wa razaqanīhi min ghairi ḥaulin minnī wa lā quwwah.",
+    arti: "Segala puji bagi Allah yang telah memberiku makanan ini dan menganugerahkannya kepadaku tanpa daya dan kekuatan dariku.",
+    sumber: "HR. Abu Dawud & Tirmidzi",
+  },
+  {
+    id: "masuk-wc",
+    judul: "Doa Masuk Kamar Mandi",
+    kategori: "Harian",
+    arab: "اَللّٰهُمَّ إِنِّيْ أَعُوْذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ",
+    latin: "Allāhumma innī a‘ūdzu bika minal-khubutsi wal-khabā’its.",
+    arti: "Ya Allah, sesungguhnya aku berlindung kepada-Mu dari setan laki-laki dan setan perempuan.",
+    sumber: "HR. Bukhari & Muslim",
+  },
+  {
+    id: "keluar-wc",
+    judul: "Doa Keluar Kamar Mandi",
+    kategori: "Harian",
+    arab: "غُفْرَانَكَ",
+    latin: "Ghufrānak.",
+    arti: "Aku memohon ampunan-Mu.",
+    sumber: "HR. Abu Dawud & Tirmidzi",
+  },
+  {
+    id: "keluar-rumah",
+    judul: "Doa Keluar Rumah",
+    kategori: "Harian",
+    arab: "بِسْمِ اللّٰهِ تَوَكَّلْتُ عَلَى اللّٰهِ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ",
+    latin: "Bismillāhi tawakkaltu ‘alallāh, lā ḥaula wa lā quwwata illā billāh.",
+    arti: "Dengan nama Allah, aku bertawakal kepada Allah. Tiada daya dan kekuatan kecuali dengan pertolongan Allah.",
+    sumber: "HR. Abu Dawud & Tirmidzi",
+  },
+  {
+    id: "bercermin",
+    judul: "Doa Bercermin",
+    kategori: "Harian",
+    arab: "اَللّٰهُمَّ كَمَا حَسَّنْتَ خَلْقِيْ فَحَسِّنْ خُلُقِيْ",
+    latin: "Allāhumma kamā ḥassanta khalqī fa ḥassin khuluqī.",
+    arti: "Ya Allah, sebagaimana Engkau telah membaguskan rupaku, maka baguskanlah pula akhlakku.",
+    sumber: "HR. Ahmad",
+  },
+  {
+    id: "naik-kendaraan",
+    judul: "Doa Naik Kendaraan",
+    kategori: "Perjalanan",
+    arab: "سُبْحَانَ الَّذِيْ سَخَّرَ لَنَا هٰذَا وَمَا كُنَّا لَهُ مُقْرِنِيْنَ وَإِنَّا إِلٰى رَبِّنَا لَمُنْقَلِبُوْنَ",
+    latin: "Subḥānal-ladzī sakhkhara lanā hādzā wa mā kunnā lahū muqrinīn, wa innā ilā rabbinā lamunqalibūn.",
+    arti: "Maha Suci Allah yang telah menundukkan (kendaraan) ini untuk kami, padahal sebelumnya kami tidak mampu menguasainya, dan sesungguhnya kami akan kembali kepada Tuhan kami.",
+    sumber: "QS. Az-Zukhruf: 13–14",
+  },
+  {
+    id: "turun-hujan",
+    judul: "Doa Ketika Turun Hujan",
+    kategori: "Harian",
+    arab: "اَللّٰهُمَّ صَيِّبًا نَافِعًا",
+    latin: "Allāhumma ṣayyiban nāfi‘ā.",
+    arti: "Ya Allah, turunkanlah hujan yang bermanfaat.",
+    sumber: "HR. Bukhari",
+  },
+  {
+    id: "orang-tua",
+    judul: "Doa untuk Kedua Orang Tua",
+    kategori: "Keluarga",
+    arab: "رَبِّ اغْفِرْ لِيْ وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِيْ صَغِيْرًا",
+    latin: "Rabbighfir lī wa liwālidayya warḥamhumā kamā rabbayānī ṣaghīrā.",
+    arti: "Ya Tuhanku, ampunilah aku dan kedua orang tuaku, dan sayangilah keduanya sebagaimana mereka telah mendidikku sewaktu kecil.",
+    sumber: "Doa masyhur (lihat QS. Al-Isra’: 24)",
+  },
+  {
+    id: "menuntut-ilmu",
+    judul: "Doa Menuntut Ilmu",
+    kategori: "Harian",
+    arab: "رَبِّ زِدْنِيْ عِلْمًا وَارْزُقْنِيْ فَهْمًا",
+    latin: "Rabbi zidnī ‘ilmā, warzuqnī fahmā.",
+    arti: "Ya Tuhanku, tambahkanlah ilmu kepadaku dan berilah aku pemahaman.",
+    sumber: "Doa masyhur (lihat QS. Ṭāhā: 114)",
+  },
+  {
+    id: "sapu-jagat",
+    judul: "Doa Kebaikan Dunia Akhirat",
+    kategori: "Harian",
+    arab: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+    latin: "Rabbanā ātinā fid-dunyā ḥasanah, wa fil-ākhirati ḥasanah, wa qinā ‘adzāban-nār.",
+    arti: "Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan lindungilah kami dari azab neraka.",
+    sumber: "QS. Al-Baqarah: 201",
+  },
+];
+
+export const DOA_KATEGORI = ["Semua", ...Array.from(new Set(DOA_HARIAN.map((d) => d.kategori)))];

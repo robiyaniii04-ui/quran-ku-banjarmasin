@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DoaRouteImport } from './routes/doa'
+import { Route as DzikirRouteImport } from './routes/dzikir'
+import { Route as ImsakiyahRouteImport } from './routes/imsakiyah'
+import { Route as PengingatRouteImport } from './routes/pengingat'
+import { Route as SholatRouteImport } from './routes/sholat'
+import { Route as TasbihRouteImport } from './routes/tasbih'
+import { Route as QuranIndexRouteImport } from './routes/quran.index'
+import { Route as QuranNomorRouteImport } from './routes/quran.$nomor'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DoaRoute = DoaRouteImport.update({
+  id: '/doa',
+  path: '/doa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DzikirRoute = DzikirRouteImport.update({
+  id: '/dzikir',
+  path: '/dzikir',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImsakiyahRoute = ImsakiyahRouteImport.update({
+  id: '/imsakiyah',
+  path: '/imsakiyah',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PengingatRoute = PengingatRouteImport.update({
+  id: '/pengingat',
+  path: '/pengingat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SholatRoute = SholatRouteImport.update({
+  id: '/sholat',
+  path: '/sholat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TasbihRoute = TasbihRouteImport.update({
+  id: '/tasbih',
+  path: '/tasbih',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuranIndexRoute = QuranIndexRouteImport.update({
+  id: '/quran/',
+  path: '/quran/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuranNomorRoute = QuranNomorRouteImport.update({
+  id: '/quran/$nomor',
+  path: '/quran/$nomor',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/doa': typeof DoaRoute
+  '/dzikir': typeof DzikirRoute
+  '/imsakiyah': typeof ImsakiyahRoute
+  '/pengingat': typeof PengingatRoute
+  '/sholat': typeof SholatRoute
+  '/tasbih': typeof TasbihRoute
+  '/quran/$nomor': typeof QuranNomorRoute
+  '/quran/': typeof QuranIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/doa': typeof DoaRoute
+  '/dzikir': typeof DzikirRoute
+  '/imsakiyah': typeof ImsakiyahRoute
+  '/pengingat': typeof PengingatRoute
+  '/sholat': typeof SholatRoute
+  '/tasbih': typeof TasbihRoute
+  '/quran/$nomor': typeof QuranNomorRoute
+  '/quran': typeof QuranIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/doa': typeof DoaRoute
+  '/dzikir': typeof DzikirRoute
+  '/imsakiyah': typeof ImsakiyahRoute
+  '/pengingat': typeof PengingatRoute
+  '/sholat': typeof SholatRoute
+  '/tasbih': typeof TasbihRoute
+  '/quran/$nomor': typeof QuranNomorRoute
+  '/quran/': typeof QuranIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/doa'
+    | '/dzikir'
+    | '/imsakiyah'
+    | '/pengingat'
+    | '/sholat'
+    | '/tasbih'
+    | '/quran/$nomor'
+    | '/quran/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/doa'
+    | '/dzikir'
+    | '/imsakiyah'
+    | '/pengingat'
+    | '/sholat'
+    | '/tasbih'
+    | '/quran/$nomor'
+    | '/quran'
+  id:
+    | '__root__'
+    | '/'
+    | '/doa'
+    | '/dzikir'
+    | '/imsakiyah'
+    | '/pengingat'
+    | '/sholat'
+    | '/tasbih'
+    | '/quran/$nomor'
+    | '/quran/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DoaRoute: typeof DoaRoute
+  DzikirRoute: typeof DzikirRoute
+  ImsakiyahRoute: typeof ImsakiyahRoute
+  PengingatRoute: typeof PengingatRoute
+  SholatRoute: typeof SholatRoute
+  TasbihRoute: typeof TasbihRoute
+  QuranNomorRoute: typeof QuranNomorRoute
+  QuranIndexRoute: typeof QuranIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/doa': {
+      id: '/doa'
+      path: '/doa'
+      fullPath: '/doa'
+      preLoaderRoute: typeof DoaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dzikir': {
+      id: '/dzikir'
+      path: '/dzikir'
+      fullPath: '/dzikir'
+      preLoaderRoute: typeof DzikirRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/imsakiyah': {
+      id: '/imsakiyah'
+      path: '/imsakiyah'
+      fullPath: '/imsakiyah'
+      preLoaderRoute: typeof ImsakiyahRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pengingat': {
+      id: '/pengingat'
+      path: '/pengingat'
+      fullPath: '/pengingat'
+      preLoaderRoute: typeof PengingatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sholat': {
+      id: '/sholat'
+      path: '/sholat'
+      fullPath: '/sholat'
+      preLoaderRoute: typeof SholatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tasbih': {
+      id: '/tasbih'
+      path: '/tasbih'
+      fullPath: '/tasbih'
+      preLoaderRoute: typeof TasbihRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quran/': {
+      id: '/quran/'
+      path: '/quran'
+      fullPath: '/quran/'
+      preLoaderRoute: typeof QuranIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quran/$nomor': {
+      id: '/quran/$nomor'
+      path: '/quran/$nomor'
+      fullPath: '/quran/$nomor'
+      preLoaderRoute: typeof QuranNomorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DoaRoute: DoaRoute,
+  DzikirRoute: DzikirRoute,
+  ImsakiyahRoute: ImsakiyahRoute,
+  PengingatRoute: PengingatRoute,
+  SholatRoute: SholatRoute,
+  TasbihRoute: TasbihRoute,
+  QuranNomorRoute: QuranNomorRoute,
+  QuranIndexRoute: QuranIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

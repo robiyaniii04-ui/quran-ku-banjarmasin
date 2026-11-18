@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Qur'an text: surah list + Al-Fatihah, Yasin, Al-Kahf, Al-Mulk are bundled JSON in `src/data/`; other surahs load from the equran.id v2 API in the route loader (`src/lib/quran.ts`). Why: favourites work offline, full Kemenag text/audio without a backend.
+- Prayer times are computed locally with `adhan` (Kemenag angles + ihtiyat) and always formatted in Asia/Makassar (`src/lib/prayer.ts`). Why: no network dependency and correct for users in any device timezone.
+- User settings (theme, city, bookmarks, last read, reminders, tasbih) live in localStorage via `usePersisted` (`src/lib/storage.ts`); time-dependent UI renders only after mount (`useNow`). Why: no accounts needed and no hydration mismatches.
