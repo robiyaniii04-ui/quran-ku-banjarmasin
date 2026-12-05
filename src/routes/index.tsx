@@ -9,16 +9,17 @@ import extras from "@/data/quran-extras.json";
 import { useNow } from "@/hooks/use-now";
 import { CITIES, fmtGregorian, fmtHijri, getTodayTimes } from "@/lib/prayer";
 import { KEYS, type LastRead, usePersisted } from "@/lib/storage";
+import { useLocalSession } from "@/lib/auth";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "QuranKu Banjarmasin — Beranda Islami" },
+      { title: "Anisa hayun — Beranda Islami" },
       {
         name: "description",
         content: "Jadwal sholat Banjarmasin hari ini dengan hitung mundur, ayat hari ini, dan lanjutkan ngaji terakhir.",
       },
-      { property: "og:title", content: "QuranKu Banjarmasin — Beranda Islami" },
+      { property: "og:title", content: "Anisa hayun — Beranda Islami" },
       {
         property: "og:description",
         content: "Jadwal sholat Banjarmasin, ayat hari ini, dan Al-Qur'an digital lengkap.",
@@ -46,6 +47,7 @@ function dayIndex(now: Date) {
 }
 
 function Index() {
+  const session = useLocalSession();
   const now = useNow(30_000);
   const [city] = useCity();
   const [lastRead] = usePersisted<LastRead | null>(KEYS.lastRead, null);
@@ -66,8 +68,8 @@ function Index() {
         <div className="absolute inset-0 bg-gradient-to-r from-emerald-deep via-emerald-deep/80 to-emerald-deep/10" aria-hidden />
         <div className="relative px-5 py-8 sm:px-8 sm:py-12">
           <p className="text-sm font-medium text-on-deep-muted">{CITIES[city].name}, Kalimantan Selatan</p>
-          <h1 className="mt-2 text-[2rem] font-semibold leading-tight text-on-deep sm:text-5xl">
-            Assalamualaikum <span aria-hidden>👋</span>
+          <h1 className="mt-2 break-words text-[2rem] font-semibold leading-tight text-on-deep sm:text-5xl [overflow-wrap:anywhere]">
+            Assalamualaikum{session?.kind === "user" ? `, ${session.user.name}` : ""} <span aria-hidden>👋</span>
           </h1>
           <div className="mt-4 space-y-0.5">
             <p className="font-display text-lg text-gold sm:text-xl">{now ? fmtHijri(now) : "\u00a0"}</p>

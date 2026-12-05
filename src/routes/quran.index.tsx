@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/quran/")({
   head: () => ({
     meta: [
-      { title: "Al-Qur'an Digital 114 Surah — QuranKu Banjarmasin" },
+      { title: "Al-Qur'an Digital 114 Surah — Anisa hayun" },
       {
         name: "description",
         content: "Daftar 114 surah Al-Qur'an lengkap dengan nama Arab, arti, jumlah ayat, Makkiyah/Madaniyah, dan filter juz 1–30.",

@@ -35,8 +35,8 @@ export const Route = createFileRoute("/quran/$nomor")({
   },
   head: ({ loaderData }) => {
     const title = loaderData
-      ? `Surah ${loaderData.namaLatin} (${loaderData.arti}) — QuranKu Banjarmasin`
-      : "Surah — QuranKu Banjarmasin";
+      ? `Surah ${loaderData.namaLatin} (${loaderData.arti}) — Anisa hayun`
+      : "Surah — Anisa hayun";
     const desc = loaderData
       ? `Baca Surah ${loaderData.namaLatin} ${loaderData.jumlahAyat} ayat lengkap: teks Arab, latin, terjemahan Indonesia, dan murottal.`
       : "Baca surah Al-Qur'an dengan terjemahan Indonesia.";

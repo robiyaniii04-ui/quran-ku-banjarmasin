@@ -1,8 +1,10 @@
-import { Link } from "@tanstack/react-router";
-import { BookOpen, Clock, HandHeart, Home, CircleDot } from "lucide-react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { BookOpen, Clock, HandHeart, Home, CircleDot, LogOut } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { Button } from "@/components/ui/button";
+import { logoutLocal, useLocalSession } from "@/lib/auth";
 
 const MOBILE_NAV = [
   { to: "/", label: "Beranda", icon: Home },
@@ -30,7 +32,7 @@ export function Logo() {
         ق
       </span>
       <span className="leading-tight">
-        <span className="block font-display text-lg font-semibold text-foreground">QuranKu</span>
+        <span className="block whitespace-nowrap font-display text-lg font-semibold text-foreground">Anisa hayun</span>
         <span className="block text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
           Banjarmasin
         </span>
@@ -40,6 +42,12 @@ export function Logo() {
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
+  const session = useLocalSession();
+  const navigate = useNavigate();
+  const logout = () => {
+    logoutLocal();
+    void navigate({ to: "/login", replace: true });
+  };
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl">
@@ -58,14 +66,17 @@ export function AppShell({ children }: { children: ReactNode }) {
               </Link>
             ))}
           </nav>
-          <ThemeToggle />
+          <div className="flex shrink-0 items-center gap-1">
+            <ThemeToggle />
+            {session && <Button variant="ghost" size="icon" onClick={logout} className="hidden text-muted-foreground lg:inline-flex" aria-label="Keluar / Logout" title="Keluar / Logout"><LogOut /></Button>}
+          </div>
         </div>
       </header>
 
       <main className="mx-auto max-w-6xl px-4 pb-28 pt-4 lg:pb-16 lg:pt-8">{children}</main>
 
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border/70 bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden">
-        <div className="mx-auto grid max-w-md grid-cols-5">
+        <div className={`mx-auto grid max-w-md ${session ? "grid-cols-6" : "grid-cols-5"}`}>
           {MOBILE_NAV.map(({ to, label, icon: Icon }) => (
             <Link
               key={to}
@@ -78,6 +89,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               {label}
             </Link>
           ))}
+          {session && <Button variant="ghost" onClick={logout} aria-label="Keluar / Logout" className="h-auto flex-col gap-1 rounded-none px-0 py-2.5 text-[11px] font-medium text-muted-foreground [&_svg]:size-5"><LogOut />Keluar</Button>}
         </div>
       </nav>
     </div>

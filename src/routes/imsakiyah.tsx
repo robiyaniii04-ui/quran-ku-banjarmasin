@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/imsakiyah")({
   head: () => ({
     meta: [
-      { title: "Jadwal Imsakiyah Ramadhan Banjarmasin — QuranKu" },
+      { title: "Jadwal Imsakiyah Ramadhan Banjarmasin — Anisa hayun" },
       { name: "description", content: "Jadwal imsak, subuh, dan berbuka puasa Ramadhan untuk Banjarmasin, Banjarbaru, dan Martapura." },
       { property: "og:title", content: "Jadwal Imsakiyah Ramadhan Banjarmasin" },
       { property: "og:description", content: "Imsak dan waktu berbuka 30 hari Ramadhan, waktu WITA." },

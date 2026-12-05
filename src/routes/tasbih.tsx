@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/tasbih")({
   head: () => ({
     meta: [
-      { title: "Tasbih Digital — QuranKu Banjarmasin" },
+      { title: "Tasbih Digital — Anisa hayun" },
       { name: "description", content: "Tasbih digital untuk menghitung dzikir: Subhanallah, Alhamdulillah, Allahu Akbar, dengan target 33, 99, atau 100." },
       { property: "og:title", content: "Tasbih Digital" },
       { property: "og:description", content: "Hitung dzikir dengan satu ketukan, angka besar, dan bisa di-reset." },

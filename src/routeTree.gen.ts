@@ -13,7 +13,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as DoaRouteImport } from './routes/doa'
 import { Route as DzikirRouteImport } from './routes/dzikir'
 import { Route as ImsakiyahRouteImport } from './routes/imsakiyah'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as PengingatRouteImport } from './routes/pengingat'
+import { Route as RegisterRouteImport } from './routes/register'
 import { Route as SholatRouteImport } from './routes/sholat'
 import { Route as TasbihRouteImport } from './routes/tasbih'
 import { Route as QuranIndexRouteImport } from './routes/quran.index'
@@ -39,9 +41,19 @@ const ImsakiyahRoute = ImsakiyahRouteImport.update({
   path: '/imsakiyah',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PengingatRoute = PengingatRouteImport.update({
   id: '/pengingat',
   path: '/pengingat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SholatRoute = SholatRouteImport.update({
@@ -70,7 +82,9 @@ export interface FileRoutesByFullPath {
   '/doa': typeof DoaRoute
   '/dzikir': typeof DzikirRoute
   '/imsakiyah': typeof ImsakiyahRoute
+  '/login': typeof LoginRoute
   '/pengingat': typeof PengingatRoute
+  '/register': typeof RegisterRoute
   '/sholat': typeof SholatRoute
   '/tasbih': typeof TasbihRoute
   '/quran/$nomor': typeof QuranNomorRoute
@@ -81,7 +95,9 @@ export interface FileRoutesByTo {
   '/doa': typeof DoaRoute
   '/dzikir': typeof DzikirRoute
   '/imsakiyah': typeof ImsakiyahRoute
+  '/login': typeof LoginRoute
   '/pengingat': typeof PengingatRoute
+  '/register': typeof RegisterRoute
   '/sholat': typeof SholatRoute
   '/tasbih': typeof TasbihRoute
   '/quran/$nomor': typeof QuranNomorRoute
@@ -93,7 +109,9 @@ export interface FileRoutesById {
   '/doa': typeof DoaRoute
   '/dzikir': typeof DzikirRoute
   '/imsakiyah': typeof ImsakiyahRoute
+  '/login': typeof LoginRoute
   '/pengingat': typeof PengingatRoute
+  '/register': typeof RegisterRoute
   '/sholat': typeof SholatRoute
   '/tasbih': typeof TasbihRoute
   '/quran/$nomor': typeof QuranNomorRoute
@@ -106,7 +124,9 @@ export interface FileRouteTypes {
     | '/doa'
     | '/dzikir'
     | '/imsakiyah'
+    | '/login'
     | '/pengingat'
+    | '/register'
     | '/sholat'
     | '/tasbih'
     | '/quran/$nomor'
@@ -117,7 +137,9 @@ export interface FileRouteTypes {
     | '/doa'
     | '/dzikir'
     | '/imsakiyah'
+    | '/login'
     | '/pengingat'
+    | '/register'
     | '/sholat'
     | '/tasbih'
     | '/quran/$nomor'
@@ -128,7 +150,9 @@ export interface FileRouteTypes {
     | '/doa'
     | '/dzikir'
     | '/imsakiyah'
+    | '/login'
     | '/pengingat'
+    | '/register'
     | '/sholat'
     | '/tasbih'
     | '/quran/$nomor'
@@ -140,7 +164,9 @@ export interface RootRouteChildren {
   DoaRoute: typeof DoaRoute
   DzikirRoute: typeof DzikirRoute
   ImsakiyahRoute: typeof ImsakiyahRoute
+  LoginRoute: typeof LoginRoute
   PengingatRoute: typeof PengingatRoute
+  RegisterRoute: typeof RegisterRoute
   SholatRoute: typeof SholatRoute
   TasbihRoute: typeof TasbihRoute
   QuranNomorRoute: typeof QuranNomorRoute
@@ -177,11 +203,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImsakiyahRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pengingat': {
       id: '/pengingat'
       path: '/pengingat'
       fullPath: '/pengingat'
       preLoaderRoute: typeof PengingatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sholat': {
@@ -220,7 +260,9 @@ const rootRouteChildren: RootRouteChildren = {
   DoaRoute: DoaRoute,
   DzikirRoute: DzikirRoute,
   ImsakiyahRoute: ImsakiyahRoute,
+  LoginRoute: LoginRoute,
   PengingatRoute: PengingatRoute,
+  RegisterRoute: RegisterRoute,
   SholatRoute: SholatRoute,
   TasbihRoute: TasbihRoute,
   QuranNomorRoute: QuranNomorRoute,

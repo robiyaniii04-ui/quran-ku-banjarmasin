@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/doa")({
   head: () => ({
     meta: [
-      { title: "Kumpulan Doa Harian Arab, Latin & Arti — QuranKu Banjarmasin" },
+      { title: "Kumpulan Doa Harian Arab, Latin & Arti — Anisa hayun" },
       { name: "description", content: "Doa sebelum tidur, bangun tidur, masuk masjid, sesudah sholat, makan, dan doa harian lainnya lengkap dengan artinya." },
       { property: "og:title", content: "Kumpulan Doa Harian" },
       { property: "og:description", content: "Doa harian lengkap: teks Arab, latin, dan terjemahan Indonesia." },

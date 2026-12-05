@@ -6,6 +6,9 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  Navigate,
+  useHydrated,
+  useRouterState,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
@@ -16,6 +19,7 @@ import { ReminderRunner } from "@/components/ReminderRunner";
 import { THEME_INIT_SCRIPT, ThemeSync } from "@/components/ThemeToggle";
 import { Toaster } from "@/components/ui/sonner";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { useLocalSession } from "@/lib/auth";
 
 function NotFoundComponent() {
   return (
@@ -85,14 +89,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "QuranKu Banjarmasin — Al-Qur'an Digital & Jadwal Sholat" },
+      { title: "Anisa hayun — Al-Qur'an Digital & Jadwal Sholat" },
       {
         name: "description",
         content:
           "Al-Qur'an digital 114 surah, jadwal sholat Banjarmasin, doa harian, dzikir, dan tasbih digital.",
       },
       { name: "theme-color", content: "#1f4d3f" },
-      { property: "og:title", content: "QuranKu Banjarmasin" },
+      { property: "og:title", content: "Anisa hayun" },
       {
         property: "og:description",
         content: "Al-Qur'an digital, jadwal sholat Banjarmasin, doa harian, dzikir, dan tasbih.",
@@ -142,11 +146,20 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <ThemeSync />
-      <ReminderRunner />
-      <AppShell>
-        <Outlet />
-      </AppShell>
+      <SessionAccess />
       <Toaster position="top-center" richColors />
     </QueryClientProvider>
   );
+}
+
+function SessionAccess() {
+  const hydrated = useHydrated();
+  const session = useLocalSession();
+  const path = useRouterState({ select: (state) => state.location.pathname });
+  const authPage = path === "/login" || path === "/register";
+  // Local-only access gate, not a security boundary for private/server data.
+  if (!hydrated) return <div role="status" className="grid min-h-svh place-items-center text-sm text-muted-foreground">Memuat…</div>;
+  if (authPage) return session ? <Navigate to="/" replace /> : <Outlet />;
+  if (!session) return <Navigate to="/login" replace />;
+  return <><ReminderRunner /><AppShell><Outlet /></AppShell></>;
 }

@@ -16,7 +16,7 @@ export const Route = createFileRoute("/dzikir")({
     s["waktu"] === "pagi" || s["waktu"] === "petang" ? { waktu: s["waktu"] } : {},
   head: () => ({
     meta: [
-      { title: "Dzikir Pagi & Petang Lengkap — QuranKu Banjarmasin" },
+      { title: "Dzikir Pagi & Petang Lengkap — Anisa hayun" },
       { name: "description", content: "Bacaan dzikir pagi dan petang lengkap: Ayat Kursi, Al-Ikhlas, Al-Falaq, An-Nas, Sayyidul Istighfar, dengan penghitung." },
       { property: "og:title", content: "Dzikir Pagi & Petang" },
       { property: "og:description", content: "Dzikir ma'tsur pagi dan petang dengan teks Arab, latin, arti, dan penghitung." },

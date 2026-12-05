@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/sholat")({
   head: () => ({
     meta: [
-      { title: "Jadwal Sholat Banjarmasin, Banjarbaru & Martapura — QuranKu" },
+      { title: "Jadwal Sholat Banjarmasin, Banjarbaru & Martapura — Anisa hayun" },
       {
         name: "description",
         content: "Jadwal sholat hari ini dan sebulan penuh untuk Banjarmasin, Banjarbaru, dan Martapura (WITA).",

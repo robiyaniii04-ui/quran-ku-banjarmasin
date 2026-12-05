@@ -15,7 +15,7 @@ import { playChime } from "@/lib/sound";
 export const Route = createFileRoute("/pengingat")({
   head: () => ({
     meta: [
-      { title: "Pengingat Adzan & Sholat — QuranKu Banjarmasin" },
+      { title: "Pengingat Adzan & Sholat — Anisa hayun" },
       { name: "description", content: "Aktifkan notifikasi adzan dan pengingat 10 menit sebelum waktu sholat di Banjarmasin." },
       { property: "og:title", content: "Pengingat Adzan & Sholat" },
       { property: "og:description", content: "Notifikasi waktu sholat dan pengingat 10 menit sebelumnya." },
@@ -110,7 +110,7 @@ function PengingatPage() {
           ))}
         </ul>
         <p className="mt-3 text-xs text-muted-foreground">
-          Pengingat berjalan selama QuranKu terbuka di browser (boleh di tab lain). Simpan ke layar utama HP agar mudah dibuka.
+          Pengingat berjalan selama Anisa hayun terbuka di browser (boleh di tab lain). Simpan ke layar utama HP agar mudah dibuka.
         </p>
       </section>
     </div>
